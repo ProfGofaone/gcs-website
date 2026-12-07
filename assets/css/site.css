@@ -1,5 +1,5 @@
-/* Gab Carpentry Solutions website
-   Copyright (c) 2026 Gab Carpentry Solutions. All rights reserved. */
+/* Gab Carpentry Solutions (Pty) Ltd website
+   Copyright (c) 2026 Gab Carpentry Solutions (Pty) Ltd. All rights reserved. */
 
 :root {
   --navy: #0E1824;
@@ -233,6 +233,36 @@ p { margin: 0 0 1em; max-width: 64ch; }
 .hero-facts li { display: flex; align-items: center; gap: 9px; }
 .hero-facts svg { width: 18px; height: 18px; color: var(--gold); flex-shrink: 0; }
 
+/* 3D logo stage */
+.hero-stage {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  max-width: 560px;
+  width: 100%;
+  margin-left: auto;
+  touch-action: pan-y;
+}
+.hero-stage::before {
+  content: "";
+  position: absolute;
+  inset: 12% 8% 4%;
+  background: radial-gradient(closest-side, rgba(201, 164, 92, 0.22), rgba(201, 164, 92, 0.06) 55%, transparent 75%);
+  pointer-events: none;
+}
+.hero-stage::after {
+  content: "";
+  position: absolute;
+  left: 18%; right: 18%; bottom: 9%;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--gold-soft);
+  box-shadow: 0 0 14px 3px rgba(226, 196, 137, 0.55), 0 0 40px 8px rgba(201, 164, 92, 0.25);
+  pointer-events: none;
+}
+.hero-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+.hero-stage .stage-fallback { position: absolute; inset: 18% 12% 26%; width: 76%; height: auto; }
+.hero-stage.is-3d .stage-fallback { display: none; }
+
 /* ---------- Sections ---------- */
 .section { padding: clamp(60px, 9vw, 110px) 0; }
 .section-alt { background: var(--navy-2); }
@@ -412,11 +442,28 @@ p { margin: 0 0 1em; max-width: 64ch; }
 
 /* About */
 .about-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(30px, 6vw, 80px); align-items: center; }
-.logo-frame { border-radius: 4px; overflow: hidden; background: #1A2130; }
+.logo-frame { border-radius: 4px; overflow: hidden; background: #d9d9d9; }
 .logo-frame img { width: 100%; }
 .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; }
 .values h3 { font-size: 1.2rem; }
 .values p { color: var(--muted); margin: 0; }
+
+/* Founder and team */
+.team { display: grid; gap: clamp(40px, 6vw, 70px); }
+.person {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(30px, 6vw, 70px);
+  align-items: center;
+}
+.person-photo { margin: 0; border-radius: 4px; overflow: hidden; aspect-ratio: 4 / 5; position: relative; }
+.person-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.person-photo::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+  background: var(--gold-soft); box-shadow: 0 0 14px 3px rgba(226, 196, 137, 0.6);
+}
+.person h2 { margin-bottom: 0.15em; }
+.person .role { color: var(--gold-soft); font-weight: 700; font-size: 1.05rem; margin-bottom: 1.2em; }
 
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid rgba(255, 255, 255, 0.07); padding: 50px 0 30px; color: var(--muted); font-size: 0.95rem; }
@@ -470,7 +517,9 @@ p { margin: 0 0 1em; max-width: 64ch; }
   .nav .btn { margin-top: 24px; padding: 16px; border-bottom: 2px solid var(--gold); }
   body.menu-open { overflow: hidden; }
 
-  .hero .wrap, .service-block, .about-grid, .cta-band { grid-template-columns: 1fr; }
+  .hero .wrap, .service-block, .about-grid, .cta-band, .person { grid-template-columns: 1fr; }
+  .hero-stage { margin: 0 auto; max-width: 440px; aspect-ratio: 5 / 4; }
+  .person-photo { max-width: 420px; }
   .hero-photo { aspect-ratio: 4 / 3; }
   .service-block:nth-of-type(even) .service-photo { order: 0; }
   .service-row { grid-template-columns: 120px 1fr; gap: 18px; }

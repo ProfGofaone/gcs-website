@@ -1,5 +1,5 @@
-/* Gab Carpentry Solutions website
-   Copyright (c) 2026 Gab Carpentry Solutions. All rights reserved. */
+/* Gab Carpentry Solutions (Pty) Ltd website
+   Copyright (c) 2026 Gab Carpentry Solutions (Pty) Ltd. All rights reserved. */
 
 (function () {
   var WHATSAPP = "27810929720";
