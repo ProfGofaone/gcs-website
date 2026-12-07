@@ -389,6 +389,18 @@ p { margin: 0 0 1em; max-width: 64ch; }
 .gallery button:hover img { opacity: 0.88; }
 .gallery figcaption { font-size: 0.9rem; color: var(--muted); padding: 8px 2px 0; }
 
+.videos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.videos figure { margin: 0; }
+.videos .wide { grid-column: span 2; }
+.videos video { width: 100%; height: auto; display: block; border-radius: 3px; background: var(--navy-2); }
+.videos figcaption { font-size: 0.9rem; color: var(--muted); padding: 8px 2px 0; }
+@media (max-width: 560px) { .videos .wide { grid-column: auto; } }
+
 .lightbox {
   border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 94vh;
 }
